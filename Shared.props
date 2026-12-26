@@ -1,0 +1,35 @@
+<Project>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>disable</Nullable>
+    <Authors>7Bpencil</Authors>
+    <Copyright>Copyright (c) 7Bpencil 2026</Copyright>
+    <AssemblyVersion>1.0.0</AssemblyVersion>
+    <FileVersion>$(AssemblyVersion)</FileVersion>
+    <Version>$(AssemblyVersion)</Version>
+    <LangVersion>latest</LangVersion>
+    <Deterministic>true</Deterministic>
+    <SPTPath>..\..\SPT50\Escape from Tarkov</SPTPath>
+    <OutPath>$(SPTPath)\BepInEx\plugins</OutPath>
+    <StagePath>$(ProjectDir)Stage\BepInEx\plugins</StagePath>
+    <AssemblySearchPaths>
+      $(AssemblySearchPaths);
+      $(SPTPath)\BepInEx\core;
+      $(SPTPath)\BepInEx\interop;
+      $(SPTPath)\BepInEx\plugins\sptushonka;
+      $(SPTPath)\BepInEx\unity-libs;
+    </AssemblySearchPaths>
+  </PropertyGroup>
+
+  <Target Name="CopyToSPT" AfterTargets="AfterBuild">
+    <Exec Command="mkdir &quot;$(OutPath)&quot;" ContinueOnError="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(OutPath)" />
+  </Target>
+
+  <Target Name="CopyToStage" AfterTargets="AfterBuild" Condition="'$(Configuration)'=='Release'">
+    <Exec Command="mkdir &quot;$(StagePath)&quot;" ContinueOnError="true" />
+    <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(StagePath)" />
+  </Target>
+
+</Project>
